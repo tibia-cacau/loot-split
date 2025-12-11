@@ -1,0 +1,10 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "../../shared-styles/tibia-theme.scss";
+
+body {
+  background: linear-gradient(rgba(232, 215, 177, 0.3), rgba(217, 164, 65, 0.2)),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2400")
+      center/cover no-repeat fixed;
+  background-color: #e8d7b1;
+}

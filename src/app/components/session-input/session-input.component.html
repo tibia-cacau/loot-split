@@ -1,0 +1,24 @@
+<div class="new-session-tab">
+  <div class="header-row">
+    <label class="textarea-label">
+      Cole os dados da sessão
+    </label>
+    <button
+      mat-icon-button
+      color="primary"
+      (click)="openAdvancedOptions()"
+      [disabled]="!hasPlayers"
+      matTooltip="Opções Avançadas"
+    >
+      <mat-icon>settings</mat-icon>
+    </button>
+  </div>
+  <textarea
+    class="session-textarea"
+    [class.error]="isInvalid"
+    [placeholder]="lootSplitService.getDefaultValue()"
+    [value]="rawSession"
+    (input)="onSessionChange($event)"
+    rows="12"
+  ></textarea>
+</div>

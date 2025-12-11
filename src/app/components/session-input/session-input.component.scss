@@ -1,0 +1,51 @@
+@import "../../../../../../shared-styles/variables";
+
+.new-session-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.textarea-label {
+  font-size: 13px;
+  color: $tibia-brown-dark;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.session-textarea {
+  width: 100%;
+  flex: 1;
+  padding: 10px;
+  border: 2px solid rgba(217, 164, 65, 0.4);
+  border-radius: 8px;
+  background: rgba(217, 164, 65, 0.05);
+  color: $tibia-brown-dark;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  resize: none;
+  transition: border-color 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: $tibia-gold;
+    background: rgba(217, 164, 65, 0.08);
+  }
+
+  &.error {
+    border-color: $error-red;
+  }
+
+  &::placeholder {
+    color: rgba(75, 46, 5, 0.4);
+  }
+}

@@ -1,0 +1,64 @@
+@import "../../../../../../shared-styles/variables";
+
+.advanced-options-content {
+  padding: 16px 0;
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: $gray-dark;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.player-expense {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.removed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.remove-checkbox {
+  font-size: 14px;
+}
+
+mat-dialog-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  margin: 0;
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .section-title {
+    color: $gray-light;
+  }
+}
