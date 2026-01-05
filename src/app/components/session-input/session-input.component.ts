@@ -1,6 +1,6 @@
 import {
-  AdvancedOptionsDialogComponent,
-  AdvancedOptionsDialogData,
+	AdvancedOptionsDialogComponent,
+	AdvancedOptionsDialogData,
 } from '../advanced-options-dialog/advanced-options-dialog.component';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
@@ -9,50 +9,59 @@ import { LootSplitService } from '../../services/loot-split.service';
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-session-input',
-  templateUrl: './session-input.component.html',
-  styleUrls: ['./session-input.component.scss'],
+	selector: 'app-session-input',
+	templateUrl: './session-input.component.html',
+	styleUrls: ['./session-input.component.scss'],
 })
 export class SessionInputComponent {
-  @Input() rawSession = '';
-  @Input() isInvalid = false;
-  @Input() players: string[] = [];
-  @Input() extraExpenses: ExtraExpenses = {};
-  @Input() removedPlayers: Set<string> = new Set();
+	@Input() rawSession = '';
+	@Input() isInvalid = false;
+	@Input() players: string[] = [];
+	@Input() extraExpenses: ExtraExpenses = {};
+	@Input() removedPlayers: Set<string> = new Set();
 
-  @Output() sessionChange = new EventEmitter<string>();
-  @Output() extraExpensesChange = new EventEmitter<ExtraExpenses>();
-  @Output() removedPlayersChange = new EventEmitter<Set<string>>();
+	@Output() sessionChange = new EventEmitter<string>();
+	@Output() extraExpensesChange = new EventEmitter<ExtraExpenses>();
+	@Output() removedPlayersChange = new EventEmitter<Set<string>>();
 
-  constructor(
-    public lootSplitService: LootSplitService,
-    private dialog: MatDialog
-  ) {}
+	isFirstClick = true;
 
-  get hasPlayers(): boolean {
-    return this.players.length > 0;
-  }
+	constructor(
+		public lootSplitService: LootSplitService,
+		private dialog: MatDialog
+	) {}
 
-  onSessionChange(event: Event) {
-    const target = event.target as HTMLTextAreaElement;
-    this.sessionChange.emit(target.value);
-  }
+	get hasPlayers(): boolean {
+		return this.players.length > 0;
+	}
 
-  openAdvancedOptions(): void {
-    const dialogRef = this.dialog.open(AdvancedOptionsDialogComponent, {
-      width: '600px',
-      data: {
-        players: this.players,
-        extraExpenses: this.extraExpenses,
-        removedPlayers: this.removedPlayers,
-      } as AdvancedOptionsDialogData,
-    });
+	onSessionChange(event: Event) {
+		const target = event.target as HTMLTextAreaElement;
+		this.sessionChange.emit(target.value);
+	}
 
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        this.extraExpensesChange.emit(result.extraExpenses);
-        this.removedPlayersChange.emit(result.removedPlayers);
-      }
-    });
-  }
+	onTextareaClick() {
+		if (this.isFirstClick) {
+			this.isFirstClick = false;
+			this.sessionChange.emit('');
+		}
+	}
+
+	openAdvancedOptions(): void {
+		const dialogRef = this.dialog.open(AdvancedOptionsDialogComponent, {
+			width: '600px',
+			data: {
+				players: this.players,
+				extraExpenses: this.extraExpenses,
+				removedPlayers: this.removedPlayers,
+			} as AdvancedOptionsDialogData,
+		});
+
+		dialogRef.afterClosed().subscribe((result) => {
+			if (result) {
+				this.extraExpensesChange.emit(result.extraExpenses);
+				this.removedPlayersChange.emit(result.removedPlayers);
+			}
+		});
+	}
 }
