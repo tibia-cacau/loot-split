@@ -1,24 +1,7 @@
 @import '../../../../shared-styles/variables';
+@import '../../../../shared-styles/cards';
 
-.loot-split-container {
-	padding: 15px;
-	max-width: 1400px;
-	margin: 0 auto;
-	background: rgba(0, 0, 0, 0.4);
-	backdrop-filter: blur(10px);
-	border-radius: 12px;
-	min-height: calc(100vh - 200px);
-}
-
-h2 {
-	text-align: center;
-	color: #e8d7b1;
-	margin-bottom: 10px;
-	font-size: 22px;
-	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-	font-weight: 600;
-}
-
+// Custom styles específicos do loot-split
 .content-wrapper {
 	display: flex;
 	gap: 20px;
@@ -34,8 +17,8 @@ h2 {
 .tabs-panel {
 	flex-shrink: 0;
 	width: 420px;
-	background: rgba(232, 215, 177, 0.95);
-	border: 2px solid #d9a441;
+	background: $bg-tibia-gold;
+	border: 2px solid $tibia-gold;
 	border-radius: 8px;
 	overflow: hidden;
 
@@ -47,7 +30,7 @@ h2 {
 .tabs-header {
 	display: flex;
 	background: transparent;
-	border-bottom: 2px solid #d9a441;
+	border-bottom: 2px solid $tibia-gold;
 }
 
 .tab-button {
@@ -55,19 +38,20 @@ h2 {
 	padding: 12px;
 	background: transparent;
 	border: none;
-	color: #4b2e05;
+	color: $tibia-brown-dark;
 	font-size: 14px;
 	font-weight: 600;
 	cursor: pointer;
 	transition: all 0.2s;
 
 	&:hover {
-		background: rgba(217, 164, 65, 0.2);
+		background: rgba($tibia-gold, 0.2);
 	}
 
 	&.active {
-		background: #d9a441;
-		color: #fff;
+		background: $tibia-gold;
+		color: $tibia-brown-dark;
+		font-weight: bold;
 	}
 }
 
@@ -76,23 +60,23 @@ h2 {
 	height: 600px;
 	overflow: auto;
 	background: transparent;
-	color: #4b2e05;
+	color: $tibia-gray;
 
 	&::-webkit-scrollbar {
 		width: 6px;
 	}
 
 	&::-webkit-scrollbar-track {
-		background: rgba(217, 164, 65, 0.2);
+		background: rgba($tibia-gold, 0.2);
 		border-radius: 3px;
 	}
 
 	&::-webkit-scrollbar-thumb {
-		background: #d9a441;
+		background: $tibia-gold;
 		border-radius: 3px;
 
 		&:hover {
-			background: #b07f2f;
+			background: darken($tibia-gold, 10%);
 		}
 	}
 }
