@@ -1,43 +1,79 @@
 <h2 mat-dialog-title>Opções Avançadas</h2>
 
 <mat-dialog-content>
-  <div class="advanced-options-content">
-    <div class="section">
-      <h3 class="section-title">Adicionar Despesas Extras:</h3>
+	<div class="advanced-options-content">
+		<div class="section">
+			<h3 class="section-title">Adicionar Despesas Extras:</h3>
 
-      <div class="players-grid">
-        <div *ngFor="let player of players" class="player-expense">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>
-              <span [class.removed]="isPlayerRemoved(player)">{{
-                player
-              }}</span>
-            </mat-label>
-            <input
-              matInput
-              type="number"
-              [value]="extraExpenses[player] || 0"
-              (input)="setExtraExpense(player, +$any($event.target).value)"
-              [disabled]="isPlayerRemoved(player)"
-              placeholder="Custo extra (ex: 5000)"
-            />
-            <span matSuffix>gp</span>
-          </mat-form-field>
+			<div class="players-grid">
+				<div
+					*ngFor="let player of players"
+					class="player-expense"
+				>
+					<mat-form-field
+						appearance="outline"
+						class="full-width"
+					>
+						<mat-label color="primary">
+							<span [class.removed]="isPlayerRemoved(player)">{{
+								player
+							}}</span>
+						</mat-label>
+						<input
+							matInput
+							type="number"
+							[value]="extraExpenses[player] || 0"
+							(input)="
+								setExtraExpense(
+									player,
+									+$any($event.target).value
+								)
+							"
+							[disabled]="isPlayerRemoved(player)"
+							placeholder="Custo extra (ex: 5000)"
+						/>
+						<span matSuffix>gp</span>
+					</mat-form-field>
 
-          <mat-checkbox
-            [checked]="isPlayerRemoved(player)"
-            (change)="toggleRemovedPlayer(player)"
-            class="remove-checkbox"
-          >
-            Remover jogador do cálculo
-          </mat-checkbox>
-        </div>
-      </div>
-    </div>
-  </div>
+					<mat-checkbox
+						[checked]="isPlayerRemoved(player)"
+						(change)="toggleRemovedPlayer(player)"
+						class="remove-checkbox"
+					>
+						Remover jogador do cálculo
+					</mat-checkbox>
+				</div>
+			</div>
+		</div>
+
+		<div class="section">
+			<h3 class="section-title">Mesmos Personagens:</h3>
+			<p class="section-hint">
+				O char secundário será unido ao principal para cálculo das
+				transferências.
+			</p>
+
+			<app-player-merge-form
+				[players]="players"
+				[playerMerges]="playerMerges"
+				(playerMergesChange)="onMergesChange($event)"
+			></app-player-merge-form>
+		</div>
+	</div>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button (click)="onCancel()">Cancelar</button>
-  <button mat-raised-button color="primary" (click)="onClose()">Aplicar</button>
+	<button
+		mat-button
+		(click)="onCancel()"
+	>
+		Cancelar
+	</button>
+	<button
+		mat-raised-button
+		color="primary"
+		(click)="onClose()"
+	>
+		Aplicar
+	</button>
 </mat-dialog-actions>

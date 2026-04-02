@@ -1,6 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { HuntData, PlayerMerge } from '../../models/loot-split.types';
+import {
+	PlayerMergeDialogComponent,
+	PlayerMergeDialogData,
+} from '../player-merge-dialog/player-merge-dialog.component';
 
-import { HuntData } from '../../models/loot-split.types';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
 	selector: 'app-session-summary',
@@ -16,6 +21,8 @@ export class SessionSummaryComponent {
 	@Input() isInvalid = false;
 	@Input() copiedSummary = false;
 	@Input() copiedTransfers: { [key: string]: boolean } = {};
+	@Input() players: string[] = [];
+	@Input() playerMerges: PlayerMerge[] = [];
 
 	@Output() copyText = new EventEmitter<{
 		text: string;
@@ -25,8 +32,11 @@ export class SessionSummaryComponent {
 	@Output() deleteHistory = new EventEmitter<void>();
 	@Output() saveToHistory = new EventEmitter<void>();
 	@Output() preyDefenseChange = new EventEmitter<number>();
+	@Output() playerMergesChange = new EventEmitter<PlayerMerge[]>();
 
 	Math = Math;
+
+	constructor(private dialog: MatDialog) {}
 
 	// Prey Defense
 	enablePreyDefense = false;
@@ -101,6 +111,23 @@ export class SessionSummaryComponent {
 		key?: string,
 	) {
 		this.copyText.emit({ text, type, key });
+	}
+
+	openMergeDialog(preselectedSecondary: string): void {
+		const dialogRef = this.dialog.open(PlayerMergeDialogComponent, {
+			width: '500px',
+			data: {
+				players: this.players,
+				playerMerges: this.playerMerges,
+				preselectedSecondary,
+			} as PlayerMergeDialogData,
+		});
+
+		dialogRef.afterClosed().subscribe((result) => {
+			if (result) {
+				this.playerMergesChange.emit(result.playerMerges);
+			}
+		});
 	}
 
 	getCopyText(): string {

@@ -3,6 +3,7 @@ import {
 	ExtraExpenses,
 	HistoryEntry,
 	HuntData,
+	PlayerMerge,
 } from './models/loot-split.types';
 
 import { LootSplitService } from './services/loot-split.service';
@@ -18,6 +19,7 @@ export class AppComponent implements OnInit {
 	huntData: HuntData = {};
 	extraExpenses: ExtraExpenses = {};
 	removedPlayers = new Set<string>();
+	playerMerges: PlayerMerge[] = [];
 	preyDefenseCostPerPlayer = 0;
 
 	activeTab = 0; // 0 = Nova Sessão, 1 = Histórico
@@ -51,6 +53,11 @@ export class AppComponent implements OnInit {
 		this.calculateData();
 	}
 
+	onPlayerMergesChange(merges: PlayerMerge[]) {
+		this.playerMerges = merges;
+		this.calculateData();
+	}
+
 	onPreyDefenseChange(costPerPlayer: number) {
 		this.preyDefenseCostPerPlayer = costPerPlayer;
 	}
@@ -78,10 +85,16 @@ export class AppComponent implements OnInit {
 					? new Set(this.selectedHistory.removedPlayers)
 					: this.removedPlayers;
 
+			const displayedPlayerMerges =
+				this.activeTab === 1 && this.selectedHistory
+					? this.selectedHistory.playerMerges || []
+					: this.playerMerges;
+
 			this.huntData = this.lootSplitService.calculateHuntData(
 				displayedSession,
 				displayedExtraExpenses,
-				displayedRemovedPlayers
+				displayedRemovedPlayers,
+				displayedPlayerMerges,
 			);
 
 			this.isInvalid = !this.huntData.transactions;
@@ -100,13 +113,18 @@ export class AppComponent implements OnInit {
 				? new Set(this.selectedHistory.removedPlayers)
 				: this.removedPlayers;
 
+		const displayedPlayerMerges =
+			this.activeTab === 1 && this.selectedHistory
+				? this.selectedHistory.playerMerges || []
+				: this.playerMerges;
+
 		const baseBalance = Math.floor(
 			this.huntData.teamReceipt.balance /
 				(this.huntData.playerReceipts.length -
-					displayedRemovedPlayers.size)
+					displayedRemovedPlayers.size -
+					displayedPlayerMerges.length),
 		);
 
-		// Subtrai o custo da prey defense se estiver ativo
 		return baseBalance - this.preyDefenseCostPerPlayer;
 	}
 
@@ -125,12 +143,13 @@ export class AppComponent implements OnInit {
 			rawData: this.rawNewSession,
 			extraExpenses: { ...this.extraExpenses },
 			removedPlayers: [...this.removedPlayers],
+			playerMerges: [...this.playerMerges],
 		};
 
 		this.historyList.unshift(entry);
 		localStorage.setItem(
 			'loot-split-history',
-			JSON.stringify(this.historyList)
+			JSON.stringify(this.historyList),
 		);
 	}
 
@@ -150,11 +169,11 @@ export class AppComponent implements OnInit {
 		if (!this.selectedHistory) return;
 
 		this.historyList = this.historyList.filter(
-			(item) => item.key !== this.selectedHistory!.key
+			(item) => item.key !== this.selectedHistory!.key,
 		);
 		localStorage.setItem(
 			'loot-split-history',
-			JSON.stringify(this.historyList)
+			JSON.stringify(this.historyList),
 		);
 		this.selectedHistory = null;
 		this.calculateData();

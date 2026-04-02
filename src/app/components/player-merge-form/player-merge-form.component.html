@@ -1,0 +1,63 @@
+<div class="merge-form">
+	<div
+		*ngFor="let merge of playerMerges; let i = index"
+		class="merge-row"
+	>
+		<span class="merge-label">{{ merge.secondary }}</span>
+		<mat-icon class="merge-arrow">arrow_forward</mat-icon>
+		<span class="merge-label">{{ merge.main }}</span>
+		<button
+			mat-icon-button
+			color="warn"
+			(click)="removeMerge(i)"
+			title="Remover"
+		>
+			<mat-icon>close</mat-icon>
+		</button>
+	</div>
+
+	<div class="merge-add-row">
+		<mat-form-field
+			appearance="outline"
+			class="merge-select"
+		>
+			<mat-label>Char Secundário</mat-label>
+			<mat-select [(ngModel)]="newMergeSecondary">
+				<mat-option
+					*ngFor="let p of availableSecondaries"
+					[value]="p"
+					>{{ p }}</mat-option
+				>
+			</mat-select>
+		</mat-form-field>
+
+		<mat-icon class="merge-arrow">arrow_forward</mat-icon>
+
+		<mat-form-field
+			appearance="outline"
+			class="merge-select"
+		>
+			<mat-label>Char Principal</mat-label>
+			<mat-select [(ngModel)]="newMergeMain">
+				<mat-option
+					*ngFor="let p of availableMains"
+					[value]="p"
+					>{{ p }}</mat-option
+				>
+			</mat-select>
+		</mat-form-field>
+
+		<button
+			mat-raised-button
+			color="accent"
+			(click)="addMerge()"
+			[disabled]="
+				!newMergeMain ||
+				!newMergeSecondary ||
+				newMergeMain === newMergeSecondary
+			"
+		>
+			Adicionar
+		</button>
+	</div>
+</div>

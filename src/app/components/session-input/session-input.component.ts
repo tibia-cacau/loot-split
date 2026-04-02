@@ -3,8 +3,8 @@ import {
 	AdvancedOptionsDialogData,
 } from '../advanced-options-dialog/advanced-options-dialog.component';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ExtraExpenses, PlayerMerge } from '../../models/loot-split.types';
 
-import { ExtraExpenses } from '../../models/loot-split.types';
 import { LootSplitService } from '../../services/loot-split.service';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -19,16 +19,18 @@ export class SessionInputComponent {
 	@Input() players: string[] = [];
 	@Input() extraExpenses: ExtraExpenses = {};
 	@Input() removedPlayers: Set<string> = new Set();
+	@Input() playerMerges: PlayerMerge[] = [];
 
 	@Output() sessionChange = new EventEmitter<string>();
 	@Output() extraExpensesChange = new EventEmitter<ExtraExpenses>();
 	@Output() removedPlayersChange = new EventEmitter<Set<string>>();
+	@Output() playerMergesChange = new EventEmitter<PlayerMerge[]>();
 
 	isFirstClick = true;
 
 	constructor(
 		public lootSplitService: LootSplitService,
-		private dialog: MatDialog
+		private dialog: MatDialog,
 	) {}
 
 	get hasPlayers(): boolean {
@@ -54,6 +56,7 @@ export class SessionInputComponent {
 				players: this.players,
 				extraExpenses: this.extraExpenses,
 				removedPlayers: this.removedPlayers,
+				playerMerges: this.playerMerges,
 			} as AdvancedOptionsDialogData,
 		});
 
@@ -61,6 +64,7 @@ export class SessionInputComponent {
 			if (result) {
 				this.extraExpensesChange.emit(result.extraExpenses);
 				this.removedPlayersChange.emit(result.removedPlayers);
+				this.playerMergesChange.emit(result.playerMerges);
 			}
 		});
 	}

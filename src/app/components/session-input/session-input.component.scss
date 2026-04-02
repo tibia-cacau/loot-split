@@ -14,8 +14,8 @@
 }
 
 .textarea-label {
-	font-size: 14px;
-	color: #4b2e05;
+	font-size: 13px;
+	color: $tibia-brown-dark;
 	font-weight: 600;
 	display: flex;
 	align-items: center;
@@ -26,26 +26,25 @@
 	width: 100%;
 	flex: 1;
 	padding: 10px;
-	border: 2px solid #d9a441;
-	border-radius: 6px;
-	background: #fff;
-	color: #4b2e05;
+	border: 2px solid rgba(217, 164, 65, 0.4);
+	border-radius: 8px;
+	// background: rgba(217, 164, 65, 0.05);
+	color: $tibia-brown-dark;
 	font-family: 'Courier New', monospace;
-	font-size: 13px;
+	font-size: 11px;
 	resize: none;
 	transition: border-color 0.2s;
 
 	&:focus {
 		outline: none;
-		border-color: #d9a441;
-		background: #fff;
+		border-color: $tibia-gold;
 	}
 
 	&.error {
-		border-color: #c41e3a;
+		border-color: $error-red;
 	}
 
 	&::placeholder {
-		color: #5e5e5e;
+		color: rgba(75, 46, 5, 0.4);
 	}
 }

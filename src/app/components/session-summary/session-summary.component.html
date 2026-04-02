@@ -65,30 +65,39 @@
 					>
 						{{ transaction.to }}
 					</span>
-					<button
-						class="copy-transfer-btn"
-						[class.copied]="copiedTransfers['transfer-' + i]"
-						(click)="
-							onCopy(
-								'transfer ' +
-									transaction.amount +
-									' to ' +
-									transaction.to,
-								'transfer',
-								'transfer-' + i
-							)
-						"
-						title="Copiar comando"
-					>
-						<mat-icon *ngIf="!copiedTransfers['transfer-' + i]"
-							>content_copy</mat-icon
+					<div class="transfer-actions">
+						<button
+							class="copy-transfer-btn"
+							[class.copied]="copiedTransfers['transfer-' + i]"
+							(click)="
+								onCopy(
+									'transfer ' +
+										transaction.amount +
+										' to ' +
+										transaction.to,
+									'transfer',
+									'transfer-' + i
+								)
+							"
+							title="Copiar comando"
 						>
-						<mat-icon
-							*ngIf="copiedTransfers['transfer-' + i]"
-							class="success-icon"
-							>check_circle</mat-icon
+							<mat-icon *ngIf="!copiedTransfers['transfer-' + i]"
+								>content_copy</mat-icon
+							>
+							<mat-icon
+								*ngIf="copiedTransfers['transfer-' + i]"
+								class="success-icon"
+								>check_circle</mat-icon
+							>
+						</button>
+						<button
+							class="copy-transfer-btn"
+							(click)="openMergeDialog(transaction.from)"
+							title="Unir personagens"
 						>
-					</button>
+							<mat-icon>person_add</mat-icon>
+						</button>
+					</div>
 				</div>
 			</div>
 			<div

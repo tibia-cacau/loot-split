@@ -1,0 +1,75 @@
+@import '../../../../../../shared-styles/variables';
+
+.merge-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mat-mdc-form-field {
+	.mat-mdc-form-field-infix {
+		padding-top: 8px !important;
+		padding-bottom: 8px !important;
+		min-height: 20px !important;
+		max-height: 36px !important;
+		height: 36px !important;
+	}
+}
+
+mat-label {
+	color: $tibia-brown-dark !important;
+	font-weight: 500 !important;
+}
+
+.merge-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+}
+
+.merge-label {
+	font-weight: 600;
+	font-size: 14px;
+	color: $tibia-green;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.merge-arrow {
+	color: #8b6914;
+	font-size: 18px;
+	flex-shrink: 0;
+}
+
+.merge-add-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.merge-select {
+	flex: 1;
+	min-width: 150px;
+}
+
+::ng-deep .mat-mdc-dialog-container {
+	background: $bg-tibia-gold !important;
+	border: 2px solid #d9a441 !important;
+	border-radius: 8px !important;
+
+	.mdc-dialog__surface {
+		background: $bg-tibia-gold !important;
+	}
+}
+
+::ng-deep .mat-mdc-dialog-title {
+	color: #4b2e05 !important;
+	font-weight: 700 !important;
+	border-bottom: 2px solid #d9a441 !important;
+	padding-bottom: 12px !important;
+	margin-bottom: 16px !important;
+}

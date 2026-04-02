@@ -37,6 +37,7 @@
 							[players]="huntData.players || []"
 							[extraExpenses]="extraExpenses"
 							[removedPlayers]="removedPlayers"
+							[playerMerges]="playerMerges"
 							(sessionChange)="onSessionChange($event)"
 							(extraExpensesChange)="
 								onExtraExpensesChange($event)
@@ -44,6 +45,7 @@
 							(removedPlayersChange)="
 								onRemovedPlayersChange($event)
 							"
+							(playerMergesChange)="onPlayerMergesChange($event)"
 						></app-session-input>
 
 						<!-- Tab: Histórico -->
@@ -66,10 +68,13 @@
 					[isInvalid]="isInvalid"
 					[copiedSummary]="copiedSummary"
 					[copiedTransfers]="copiedTransfers"
+					[players]="huntData.players || []"
+					[playerMerges]="playerMerges"
 					(copyText)="onCopyText($event)"
 					(deleteHistory)="deleteHistory()"
 					(saveToHistory)="saveToHistory()"
 					(preyDefenseChange)="onPreyDefenseChange($event)"
+					(playerMergesChange)="onPlayerMergesChange($event)"
 				></app-session-summary>
 			</div>
 		</div>

@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>Mesmos Personagens</h2>
+
+<mat-dialog-content>
+	<p class="dialog-hint">
+		O char secundário será unido ao principal para cálculo das
+		transferências.
+	</p>
+	<app-player-merge-form
+		[players]="players"
+		[playerMerges]="playerMerges"
+		[preselectedSecondary]="preselectedSecondary"
+		(playerMergesChange)="onMergesChange($event)"
+	></app-player-merge-form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+	<button
+		mat-button
+		(click)="onCancel()"
+	>
+		Cancelar
+	</button>
+	<button
+		mat-raised-button
+		color="primary"
+		(click)="onClose()"
+	>
+		Aplicar
+	</button>
+</mat-dialog-actions>
