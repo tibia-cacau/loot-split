@@ -30,12 +30,13 @@ mat-label {
 
 .merge-label {
 	font-weight: 600;
-	font-size: 14px;
+	font-size: 16px;
 	color: $tibia-green;
 	flex: 1;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+	text-align: center;
 }
 
 .merge-arrow {

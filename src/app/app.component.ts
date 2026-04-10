@@ -20,7 +20,8 @@ export class AppComponent implements OnInit {
 	extraExpenses: ExtraExpenses = {};
 	removedPlayers = new Set<string>();
 	playerMerges: PlayerMerge[] = [];
-	preyDefenseCostPerPlayer = 0;
+	preyDefenseTotalCost = 0;
+	preyDefenseEK = '';
 
 	activeTab = 0; // 0 = Nova Sessão, 1 = Histórico
 	historyList: HistoryEntry[] = [];
@@ -58,8 +59,14 @@ export class AppComponent implements OnInit {
 		this.calculateData();
 	}
 
-	onPreyDefenseChange(costPerPlayer: number) {
-		this.preyDefenseCostPerPlayer = costPerPlayer;
+	onPreyDefenseChange(totalCost: number) {
+		this.preyDefenseTotalCost = totalCost;
+		this.calculateData();
+	}
+
+	onPreyDefenseEKChange(ek: string) {
+		this.preyDefenseEK = ek;
+		this.calculateData();
 	}
 
 	calculateData() {
@@ -95,6 +102,8 @@ export class AppComponent implements OnInit {
 				displayedExtraExpenses,
 				displayedRemovedPlayers,
 				displayedPlayerMerges,
+				this.preyDefenseTotalCost,
+				this.preyDefenseEK,
 			);
 
 			this.isInvalid = !this.huntData.transactions;
@@ -118,20 +127,21 @@ export class AppComponent implements OnInit {
 				? this.selectedHistory.playerMerges || []
 				: this.playerMerges;
 
+		const activePlayers =
+			this.huntData.playerReceipts.length -
+			displayedRemovedPlayers.size -
+			displayedPlayerMerges.length;
+
 		const baseBalance = Math.floor(
-			this.huntData.teamReceipt.balance /
-				(this.huntData.playerReceipts.length -
-					displayedRemovedPlayers.size -
-					displayedPlayerMerges.length),
+			(this.huntData.teamReceipt.balance - this.preyDefenseTotalCost) /
+				activePlayers,
 		);
 
-		return baseBalance - this.preyDefenseCostPerPlayer;
+		return baseBalance;
 	}
 
 	get isWaste(): boolean {
-		return this.huntData.teamReceipt
-			? this.huntData.teamReceipt.balance < 0
-			: false;
+		return this.splittedBalance < 0;
 	}
 
 	saveToHistory() {

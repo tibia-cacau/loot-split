@@ -104,6 +104,43 @@ h3 {
 	border: 1px solid rgba(217, 164, 65, 0.3);
 }
 
+.transfers-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+
+	strong {
+		margin: 0;
+	}
+}
+
+.merge-header-btn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	background: rgba(217, 164, 65, 0.15);
+	border: 1px solid rgba(217, 164, 65, 0.5);
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 12px;
+	color: $tibia-brown-dark;
+	font-weight: 600;
+	transition: all 0.2s;
+
+	mat-icon {
+		font-size: 16px;
+		width: 16px;
+		height: 16px;
+	}
+
+	&:hover {
+		background: rgba(217, 164, 65, 0.3);
+		border-color: $tibia-gold;
+	}
+}
+
 .transfers-table {
 	display: flex;
 	flex-direction: column;
@@ -121,12 +158,6 @@ h3 {
 	border-radius: 6px;
 	font-size: 12px;
 	color: $tibia-brown-dark;
-}
-
-.transfer-actions {
-	display: flex;
-	align-items: center;
-	gap: 0;
 }
 
 .transfer-from {
@@ -214,7 +245,7 @@ h3 {
 	border-radius: 8px;
 	font-size: 16px;
 	font-weight: 700;
-	color: $success-green;
+	color: $tibia-gold-coin;
 
 	.negative {
 		color: $error-red;
@@ -340,8 +371,8 @@ h3 {
 .prey-cost-summary {
 	margin-top: 8px;
 	padding: 10px;
-	background: rgba(0, 0, 0, 0.3);
-	border: 1px solid rgba(217, 164, 65, 0.3);
+	background: $bg-green-light;
+	border: 1px solid $tibia-green;
 	border-radius: 6px;
 	display: flex;
 	flex-direction: column;
@@ -353,17 +384,17 @@ h3 {
 	justify-content: space-between;
 	align-items: center;
 	font-size: 12px;
-	color: $tibia-gold-light;
+	color: $tibia-green;
 
 	strong {
-		color: $tibia-gold;
+		color: $tibia-gold-coin;
 		font-size: 13px;
 		margin: 0;
 	}
 
 	&.cost-per-player {
 		padding-top: 6px;
-		border-top: 1px solid rgba(217, 164, 65, 0.2);
+		border-top: 1px solid $tibia-green;
 
 		strong {
 			color: $error-red;

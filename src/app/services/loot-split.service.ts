@@ -116,6 +116,8 @@ export class LootSplitService {
 		extraExpenses: ExtraExpenses,
 		removedPlayers: Set<string>,
 		playerMerges: PlayerMerge[] = [],
+		preyDefenseTotalCost = 0,
+		preyDefenseEK = '',
 	): HuntData {
 		try {
 			const playerReceipts = this.parsePlayerReceipts(session).map(
@@ -155,6 +157,25 @@ export class LootSplitService {
 					mergedReceipts = mergedReceipts.filter(
 						(_, i) => i !== secIdx,
 					);
+				}
+			}
+
+			// Apply prey defense: deduct full cost from EK's balance so transactions redistribute it
+			if (
+				preyDefenseTotalCost > 0 &&
+				preyDefenseEK &&
+				mergedReceipts.length > 0
+			) {
+				const ekIdx = mergedReceipts.findIndex(
+					(r) => r.name === preyDefenseEK,
+				);
+				if (ekIdx !== -1) {
+					mergedReceipts[ekIdx] = {
+						...mergedReceipts[ekIdx],
+						balance:
+							mergedReceipts[ekIdx].balance -
+							preyDefenseTotalCost,
+					};
 				}
 			}
 

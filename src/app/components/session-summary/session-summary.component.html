@@ -30,7 +30,19 @@
 
 		<!-- Transfers -->
 		<div class="info-group">
-			<strong>Transferências</strong>
+			<div class="transfers-header">
+				<strong>Transferências</strong>
+				<button
+					*ngIf="players && players.length > 1"
+					class="merge-header-btn"
+					(click)="openMergeDialog('')"
+					matTooltip="Une dois personagens do mesmo jogador para calcular as transferências como se fossem um só"
+					matTooltipPosition="left"
+				>
+					<mat-icon>person_add</mat-icon>
+					Unir personagens
+				</button>
+			</div>
 			<div
 				*ngIf="
 					huntData.transactions && huntData.transactions.length > 0
@@ -65,39 +77,30 @@
 					>
 						{{ transaction.to }}
 					</span>
-					<div class="transfer-actions">
-						<button
-							class="copy-transfer-btn"
-							[class.copied]="copiedTransfers['transfer-' + i]"
-							(click)="
-								onCopy(
-									'transfer ' +
-										transaction.amount +
-										' to ' +
-										transaction.to,
-									'transfer',
-									'transfer-' + i
-								)
-							"
-							title="Copiar comando"
+					<button
+						class="copy-transfer-btn"
+						[class.copied]="copiedTransfers['transfer-' + i]"
+						(click)="
+							onCopy(
+								'transfer ' +
+									transaction.amount +
+									' to ' +
+									transaction.to,
+								'transfer',
+								'transfer-' + i
+							)
+						"
+						title="Copiar comando"
+					>
+						<mat-icon *ngIf="!copiedTransfers['transfer-' + i]"
+							>content_copy</mat-icon
 						>
-							<mat-icon *ngIf="!copiedTransfers['transfer-' + i]"
-								>content_copy</mat-icon
-							>
-							<mat-icon
-								*ngIf="copiedTransfers['transfer-' + i]"
-								class="success-icon"
-								>check_circle</mat-icon
-							>
-						</button>
-						<button
-							class="copy-transfer-btn"
-							(click)="openMergeDialog(transaction.from)"
-							title="Unir personagens"
+						<mat-icon
+							*ngIf="copiedTransfers['transfer-' + i]"
+							class="success-icon"
+							>check_circle</mat-icon
 						>
-							<mat-icon>person_add</mat-icon>
-						</button>
-					</div>
+					</button>
 				</div>
 			</div>
 			<div
@@ -181,7 +184,7 @@
 					appearance="outline"
 					class="full-width"
 				>
-					<mat-label>Quantidade de Preys (máx 3)</mat-label>
+					<mat-label>Criaturas na Prey (máx 3)</mat-label>
 					<input
 						matInput
 						type="number"
@@ -205,12 +208,24 @@
 						min="0.5"
 						step="0.5"
 					/>
-					<mat-hint>
-						1 prey = 2h, sugerido:
-						{{ estimatedPreysNeeded }} prey{{
-							estimatedPreysNeeded > 1 ? 's' : ''
-						}}
-					</mat-hint>
+				</mat-form-field>
+
+				<mat-form-field
+					appearance="outline"
+					class="full-width"
+				>
+					<mat-label>Quem é o EK?</mat-label>
+					<mat-select
+						[(ngModel)]="preyDefenseEK"
+						(ngModelChange)="onPreyDefenseEKChange($event)"
+					>
+						<mat-option value="">Nenhum</mat-option>
+						<mat-option
+							*ngFor="let p of players"
+							[value]="p"
+							>{{ p }}</mat-option
+						>
+					</mat-select>
 				</mat-form-field>
 
 				<div class="prey-cost-summary">

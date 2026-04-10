@@ -32,6 +32,7 @@ export class SessionSummaryComponent {
 	@Output() deleteHistory = new EventEmitter<void>();
 	@Output() saveToHistory = new EventEmitter<void>();
 	@Output() preyDefenseChange = new EventEmitter<number>();
+	@Output() preyDefenseEKChange = new EventEmitter<string>();
 	@Output() playerMergesChange = new EventEmitter<PlayerMerge[]>();
 
 	Math = Math;
@@ -43,10 +44,12 @@ export class SessionSummaryComponent {
 	tibiaCoinPrice = 35000;
 	preyQuantity = 1;
 	huntDurationHours = 2;
+	preyDefenseEK = '';
 
 	get preyDefenseCost(): number {
 		if (!this.enablePreyDefense) return 0;
-		return 50 * this.tibiaCoinPrice * this.preyQuantity;
+		const rolls = Math.ceil(this.huntDurationHours / 2);
+		return 50 * this.tibiaCoinPrice * this.preyQuantity * rolls;
 	}
 
 	get preyDefenseCostPerPlayer(): number {
@@ -83,9 +86,15 @@ export class SessionSummaryComponent {
 		this.updatePreyDefense();
 	}
 
+	onPreyDefenseEKChange(player: string): void {
+		this.preyDefenseEK = player;
+		this.preyDefenseEKChange.emit(player);
+		this.updatePreyDefense();
+	}
+
 	updatePreyDefense(): void {
 		this.preyDefenseChange.emit(
-			this.enablePreyDefense ? this.preyDefenseCostPerPlayer : 0,
+			this.enablePreyDefense ? this.preyDefenseCost : 0,
 		);
 	}
 
@@ -113,7 +122,7 @@ export class SessionSummaryComponent {
 		this.copyText.emit({ text, type, key });
 	}
 
-	openMergeDialog(preselectedSecondary: string): void {
+	openMergeDialog(preselectedSecondary: string = ''): void {
 		const dialogRef = this.dialog.open(PlayerMergeDialogComponent, {
 			width: '500px',
 			data: {
