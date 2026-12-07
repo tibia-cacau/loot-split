@@ -155,7 +155,7 @@ export class SessionSummaryComponent {
 			const amountWithoutDots = Math.floor(t.amount)
 				.toString()
 				.replace(/\./g, '');
-			text += `${t.from} → ${t.to}: ${this.formatNumber(t.amount)} gp (Bank: transfer ${amountWithoutDots} to ${t.to})\n`;
+			text += `${t.from} → ${t.to}: ${this.formatNumber(t.amount)} gp ( Bank: transfer ${amountWithoutDots} to ${t.to})\n`;
 		});
 
 		return text;

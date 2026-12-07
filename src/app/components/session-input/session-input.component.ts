@@ -39,7 +39,7 @@ export class SessionInputComponent {
 
 	onSessionChange(event: Event) {
 		const target = event.target as HTMLTextAreaElement;
-		this.sessionChange.emit(target.value);
+		this.sessionChange.emit(target.value.trim());
 	}
 
 	onTextareaClick() {
